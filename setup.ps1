@@ -118,6 +118,9 @@ if (Test-Path $json) {
     Write-Host '数据源暂未写出文件，请查看 data\bridge.log。' -ForegroundColor Yellow
 }
 
+# 新安装默认开启开机自启
+Remove-Item -LiteralPath (Join-Path $dataDir 'autostart.off') -Force -ErrorAction SilentlyContinue
+
 Write-Host ''
 Write-Host '完成。以后开机自动运行；托盘图标右键可退出。' -ForegroundColor Cyan
 Write-Host '如需调整位置，直接拖动悬浮窗即可，位置会自动保存。'

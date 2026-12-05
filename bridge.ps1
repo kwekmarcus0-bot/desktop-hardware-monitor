@@ -18,6 +18,12 @@ function Write-Log([string]$message) {
     } catch { }
 }
 
+$autostartFlag = Join-Path $dataDir 'autostart.off'
+if (Test-Path -LiteralPath $autostartFlag) {
+    Write-Log 'autostart disabled, bridge exiting'
+    exit 0
+}
+
 Write-Log 'bridge starting'
 
 $dll = Join-Path $lhmDir 'LibreHardwareMonitorLib.dll'

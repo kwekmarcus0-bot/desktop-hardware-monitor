@@ -19,7 +19,7 @@
 - **透明模式**：去掉背景板，文字自动加深色投影，浅色壁纸也能看清
 - **无边框置顶**：可拖动，位置自动保存
 - **托盘管理**：显示/隐藏、窗口置顶、背景/数字颜色、退出
-- **开机自启**：安装时注册两个计划任务，登录后自动运行
+- **开机自启可开关**：右键取消勾选“开机自启”后，下次开机不再启动
 
 ## 界面与操作
 
@@ -30,6 +30,7 @@
 | 托盘图标右键 | 同上，另有“显示 / 隐藏” |
 | 右上角 × | 隐藏到托盘 |
 | 双击托盘图标 | 显示 / 隐藏悬浮窗 |
+| 右键 → 开机自启 | 勾选：下次开机自动运行；取消：下次开机不启动（当前窗口不受影响） |
 
 ### 背景颜色
 
@@ -93,11 +94,13 @@
    - 注册并启动后台数据源任务 `DesktopMonitorWidgetBridge`
    - 注册并启动悬浮窗任务 `DesktopMonitorWidget`
 
-3. 安装完成后，悬浮窗默认出现在屏幕右上角，以后开机自动运行。
+3. 安装完成后，悬浮窗默认出现在屏幕右上角，以后开机自动运行。右键取消勾选“开机自启”即可关闭自启。
 
 ### 手动启动
 
 双击 `start.vbs`，会在后台拉起数据源和悬浮窗，不显示命令行窗口。
+
+即使已经关闭“开机自启”，双击 `start.vbs` 仍然可以临时使用本次；关闭状态会保持，下次开机不会自动启动。
 
 ### 卸载
 
@@ -161,7 +164,8 @@ app.py（PySide6 无边框悬浮窗）
 - `bridge.ps1`：以管理员身份运行，读取 LHM 传感器并原子写入 `data/sensors.json`
 - `app.py`：读取 JSON，聚合并渲染界面；数据超过 3.5 秒未更新会显示“未连接”
 - `setup.ps1`：安装驱动、创建虚拟环境、注册开机自启任务
-- `start.vbs`：无黑框启动入口
+- `start.vbs`：无黑框启动入口；开机启动时若检测到“关闭自启”标记则直接退出
+- `data/autostart.off`：右键取消“开机自启”时生成，删除该文件即恢复自启
 
 ## 目录结构
 
@@ -202,6 +206,14 @@ desktop-hardware-monitor/
 
 CPU 频率与电压的 P 核 / E 核分组是针对 Intel 混合架构设计的；AMD 平台部分指标可能显示 `--`。GPU 指标取决于 LibreHardwareMonitor 是否支持对应显卡。
 
+### 关闭开机自启后，临时想用怎么办？
+
+双击 `start.vbs` 即可本次启动，关闭状态不会改变。下次开机仍然不会自动启动。
+
+### 开机自启开关存在哪里？
+
+关闭时会在 `data/autostart.off` 生成一个标记文件；重新勾选“开机自启”会自动删除它。
+
 ## 隐私
 
 所有数据仅在本机读取和显示，不访问网络、不上传任何信息。
@@ -216,6 +228,6 @@ CPU 频率与电压的 P 核 / E 核分组是针对 Intel 混合架构设计的�
 
 A lightweight, always-on-top Windows desktop hardware monitor overlay built with Python, PySide6 and LibreHardwareMonitor. It shows per-core CPU clocks, VID/Vcore voltages, CPU load, package power and temperature, GPU core/memory clocks, GPU load, power, temperature, VRAM usage and system memory usage.
 
-Features include transparent background, light yellow/green/purple panel themes, multiple number color themes, configurable warning/critical thresholds, drag-to-move, tray controls and auto-start on login.
+Features include transparent background, light yellow/green/purple panel themes, multiple number color themes, configurable warning/critical thresholds, drag-to-move, tray controls and a toggleable auto-start on login.
 
 Keywords: Windows hardware monitor, CPU temperature monitor, GPU monitor overlay, desktop widget, system monitor, LibreHardwareMonitor, PySide6, Python, gaming overlay, PC performance monitor.

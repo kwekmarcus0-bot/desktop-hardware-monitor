@@ -27,6 +27,12 @@ DATA_DIR = BASE / "data"
 SENSORS_FILE = DATA_DIR / "sensors.json"
 CONFIG_FILE = BASE / "config.json"
 
+AUTOSTART_FLAG = DATA_DIR / "autostart.off"
+
+
+def autostart_enabled():
+    return not AUTOSTART_FLAG.exists()
+
 BG = "rgba(18, 20, 24, 238)"
 BORDER = "rgba(255, 255, 255, 28)"
 TEXT = "#E8EAED"
@@ -852,6 +858,11 @@ class MonitorWidget(QWidget):
         top_action.setChecked(self.config.get("always_on_top", True))
         top_action.toggled.connect(self.set_topmost)
 
+        self._autostart_action = menu.addAction("开机自启")
+        self._autostart_action.setCheckable(True)
+        self._autostart_action.setChecked(self._autostart_enabled())
+        self._autostart_action.toggled.connect(self.set_autostart)
+
         bg_menu = menu.addMenu("背景颜色")
         bg_group = QActionGroup(self)
         bg_group.setExclusive(True)
@@ -898,6 +909,7 @@ class MonitorWidget(QWidget):
         menu.addAction("退出", self.quit_app)
 
         self.tray_menu = menu
+        self.tray_menu.aboutToShow.connect(self._sync_autostart)
         self.tray.setContextMenu(menu)
         if QSystemTrayIcon.isSystemTrayAvailable():
             self.tray.show()
@@ -945,6 +957,27 @@ class MonitorWidget(QWidget):
         self.setWindowFlags(flags)
         self.show()
         save_config(self.config)
+
+    def _autostart_enabled(self):
+        return autostart_enabled()
+
+    def _sync_autostart(self):
+        if not hasattr(self, "_autostart_action"):
+            return
+        self._autostart_action.blockSignals(True)
+        self._autostart_action.setChecked(self._autostart_enabled())
+        self._autostart_action.blockSignals(False)
+
+    def set_autostart(self, enabled):
+        try:
+            if enabled:
+                AUTOSTART_FLAG.unlink(missing_ok=True)
+            else:
+                DATA_DIR.mkdir(parents=True, exist_ok=True)
+                AUTOSTART_FLAG.write_text("off\n", encoding="utf-8")
+            log(f"autostart={enabled}")
+        except OSError as error:
+            log(f"autostart error: {error}")
 
     def quit_app(self):
         self._really_quit = True
