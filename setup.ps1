@@ -37,6 +37,11 @@ if (-not (Test-Path $venvPythonw)) {
         throw '虚拟环境创建失败，请检查 Python 安装。'
     }
 }
+$pipCheck = & $venvPython -m pip --version 2>&1
+if ($LASTEXITCODE -ne 0) {
+    Write-Host '虚拟环境缺少 pip，正在修复...' -ForegroundColor Yellow
+    & $venvPython -m ensurepip --upgrade | Out-Null
+}
 Write-Host '安装 Python 依赖...' -ForegroundColor Yellow
 & $venvPython -m pip install --disable-pip-version-check -q -r (Join-Path $base 'requirements.txt')
 if ($LASTEXITCODE -ne 0) {
