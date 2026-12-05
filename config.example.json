@@ -1,0 +1,51 @@
+{
+  "x": null,
+  "y": null,
+  "interval_ms": 1000,
+  "opacity": 0.96,
+  "always_on_top": true,
+  "bg_color": "default",
+  "number_color": "color",
+  "thresholds": {
+    "cpu_temp": {
+      "warn": 85.0,
+      "crit": 95.0
+    },
+    "cpu_load": {
+      "warn": 85.0,
+      "crit": 98.0
+    },
+    "cpu_power": {
+      "warn": 150.0,
+      "crit": 180.0
+    },
+    "cpu_vid": {
+      "warn": 1.4,
+      "crit": 1.5
+    },
+    "vcore": {
+      "warn": 1.35,
+      "crit": 1.45
+    },
+    "gpu_temp": {
+      "warn": 78.0,
+      "crit": 85.0
+    },
+    "gpu_load": {
+      "warn": 90.0,
+      "crit": 98.0
+    },
+    "gpu_power": {
+      "warn": 140.0,
+      "crit": 160.0
+    },
+    "vram": {
+      "warn": 85.0,
+      "crit": 95.0
+    },
+    "memory": {
+      "warn": 85.0,
+      "crit": 95.0
+    }
+  }
+}

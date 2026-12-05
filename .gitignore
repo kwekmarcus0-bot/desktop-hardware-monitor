@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+config.json
+setup.log
+vendor/LibreHardwareMonitor.zip
